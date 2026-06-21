@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Cash Flow Analyzer</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8; /* Professional light grayish blue */
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #ffffff;
+            padding: 25px 30px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .header h2 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Layout */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 30px;
+            gap: 30px;
+        }
+
+        .panel {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #334155;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-row .input-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+            background-color: #ffffff;
+        }
+
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 12px 0;
+            border: none;
+            border-radius: 8px;
+            background-color: #0ea5e9; /* Professional Blue */
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0284c7;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Results */
+        .result-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .result-label {
+            font-size: 13px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .value-display {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        /* Status Badges */
+        .status-alert {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            background-color: #e2e8f0;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .status-alert.success {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .status-alert.danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* Canvas */
+        .canvas-container {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .canvas-title {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="header">
+        <h2>Engineering Economics Pro</h2>
+        <p>Advanced Cash Flow & Feasibility Analyzer</p>
+    </div>
+
+    <div class="main-content">
+        <div class="panel input-panel">
+            <h3>Project Parameters</h3>
+            <div class="input-group">
+                <label>Initial Cost (P) [Enter Negative]</label>
+                <input type="number" id="initial" value="-50000" step="any">
+            </div>
+            <div class="input-group">
+                <label>Annual Cash Flow (A)</label>
+                <input type="number" id="annual" value="15000" step="any">
+            </div>
+            <div class="input-group">
+                <label>Salvage Value (S) [At End]</label>
+                <input type="number" id="salvage" value="5000" step="any">
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Interest Rate (i) %</label>
+                    <input type="number" id="rate" value="10" step="any">
+                </div>
+                <div class="input-group">
+                    <label>Years (n)</label>
+                    <input type="number" id="years" value="5" step="any">
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="calculate('PW')" class="btn-primary">Calculate PW</button>
+                <button onclick="calculate('FW')" class="btn-primary">Calculate FW</button>
+                <button onclick="calculate('AW')" class="btn-primary">Calculate AW</button>
+            </div>
+        </div>
+
+        <div class="panel output-panel">
+            <h3>Analysis Report</h3>
+            
+            <div id="resultBox" class="result-box">
+                <div class="result-label">Calculated Value</div>
+                <div id="outputValue" class="value-display">---</div>
+                <div id="statusText" class="status-alert">Awaiting calculation...</div>
+            </div>
+
+            <div class="canvas-container">
+                <div class="canvas-title">Cash Flow Diagram</div>
+                <canvas id="cfCanvas" width="400" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculate(type) {
+        // Get values from inputs
+        let P = parseFloat(document.getElementById('initial').value) || 0;
+        let A = parseFloat(document.getElementById('annual').value) || 0;
+        let S = parseFloat(document.getElementById('salvage').value) || 0;
+        let i = (parseFloat(document.getElementById('rate').value) || 0) / 100;
+        let n = parseInt(document.getElementById('years').value) || 0;
+
+        if (i === 0 || n <= 0) {
+            alert("Please enter valid Interest Rate and Years (n > 0).");
+            return;
+        }
+
+        // Mathematical Calculations
+        let factor = Math.pow(1 + i, n);
+        let PW = P + A * ((factor - 1) / (i * factor)) + (S / factor);
+        let FW = PW * factor;
+        let AW = PW * (i * factor) / (factor - 1);
+
+        let resultValue = 0;
+        if (type === 'PW') resultValue = PW;
+        else if (type === 'FW') resultValue = FW;
+        else if (type === 'AW') resultValue = AW;
+
+        // Update UI Elements
+        let outVal = document.getElementById('outputValue');
+        let statText = document.getElementById('statusText');
+
+        outVal.innerText = type + " = $" + resultValue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+        // Reset classes
+        statText.className = "status-alert";
+
+        // Feasibility Check & Display Message
+        if (resultValue >= 0) {
+            statText.innerHTML = "Positive (+ve) <br> Your project is feasible, you can go with it!";
+            statText.classList.add("success");
+        } else {
+            statText.innerHTML = "Negative (-ve) <br> Project is not feasible, better to reject it.";
+            statText.classList.add("danger");
+        }
+
+        // Update Diagram
+        drawCashFlow(P, A, S, n);
+    }
+
+    function drawCashFlow(P, A, S, n) {
+        const canvas = document.getElementById('cfCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const width = canvas.width;
+        const height = canvas.height;
+        const baseline = height / 2;
+        const padding = 30;
+        const spacing = (width - 2 * padding) / n;
+
+        // Find max value to scale arrows dynamically
+        let maxVal = Math.max(Math.abs(P), Math.abs(A), Math.abs(A + S));
+        if (maxVal === 0) maxVal = 1; 
+        const maxHeight = (height / 2) - 30; 
+
+        // Draw Timeline axis
+        ctx.beginPath();
+        ctx.moveTo(padding - 10, baseline);
+        ctx.lineTo(width - padding + 10, baseline);
+        ctx.strokeStyle = '#94a3b8'; // subtle gray axis
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        function drawArrow(x, val, year) {
+            if (val === 0) return;
+            
+            let arrowLength = (Math.abs(val) / maxVal) * maxHeight;
+            if(arrowLength < 15) arrowLength = 15; // min length for visibility
+            
+            let isPositive = val > 0;
+            let endY = isPositive ? baseline - arrowLength : baseline + arrowLength;
+
+            // Arrow line
+            ctx.beginPath();
+            ctx.moveTo(x, baseline);
+            ctx.lineTo(x, endY);
+            ctx.strokeStyle = isPositive ? '#10b981' : '#ef4444'; // Expert Green/Red
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+
+            // Arrow head
+            ctx.beginPath();
+            ctx.moveTo(x, endY);
+            ctx.lineTo(x - 5, isPositive ? endY + 6 : endY - 6);
+            ctx.lineTo(x + 5, isPositive ? endY + 6 : endY - 6);
+            ctx.fillStyle = isPositive ? '#10b981' : '#ef4444';
+            ctx.fill();
+
+            // Draw year marker
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 11px Inter, Arial';
+            ctx.fillText(year, x - 4, baseline + (isPositive ? 16 : -10));
+        }
+
+        // Draw arrows
+        drawArrow(padding, P, 0); // Initial Cost at year 0
+        for (let t = 1; t < n; t++) {
+            drawArrow(padding + t * spacing, A, t); // Annual flows
+        }
+        drawArrow(padding + n * spacing, A + S, n); // Final year (Annual + Salvage)
+    }
+
+    // Draw initial state on page load
+    window.onload = function() {
+        drawCashFlow(-50000, 15000, 5000, 5);
+    };
+</script>
+</body>
+</html>
